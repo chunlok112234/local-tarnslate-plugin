@@ -1,0 +1,12 @@
+node_modules/
+vendor/wllama/node_modules/
+dist/
+target/
+crates/hy-core/target/
+src/wasm/pkg/
+test-results/
+playwright-report/
+.wllama-build/
+*.tgz
+package/
+.DS_Store

@@ -1,0 +1,35 @@
+{
+  "name": "hy-translate-local",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Private, on-device page and selection translation for Chrome, powered by Tencent Hy-MT3 and llama.cpp/WASM.",
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:core && npm run build:extension",
+    "build:core": "wasm-pack build crates/hy-core --target web --out-dir ../../src/wasm/pkg --release",
+    "build:extension": "node scripts/patch-wllama-bundle.mjs && node scripts/generate-wllama-workers.mjs && vite build && vite build --config vite.content.config.ts && node scripts/copy-assets.mjs",
+    "build:wllama": "bash scripts/build-wllama.sh",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:rust": "cargo test --manifest-path crates/hy-core/Cargo.toml",
+    "test:all": "npm run test:rust && npm run test && npm run typecheck",
+    "e2e": "playwright test",
+    "clean": "rm -rf dist src/wasm/pkg target crates/hy-core/target"
+  },
+  "dependencies": {
+    "@wllama/wllama": "file:vendor/wllama"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@types/chrome": "^0.1.5",
+    "@types/node": "^24.10.0",
+    "jsdom": "^28.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.0",
+    "vitest": "^4.0.0"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
