@@ -1,5 +1,7 @@
 # Hy Translate — Local AI translation for Chrome
 
+English | [简体中文](README.zh.md)
+
 Private, on-device page and selection translation powered by **Tencent Hy-MT3 1.8B** and **llama.cpp compiled to WebAssembly**. The model runs inside the extension; page text never leaves the browser in local mode.
 
 ![Hy Translate popup](docs/popup.png)
@@ -139,6 +141,8 @@ npm run build:wllama
 This clones wllama at the pinned commit, builds llama.cpp with `GGML_WEBGPU=OFF` (CPU WASM only), packs the JS glue into the WASM custom section, and refreshes `vendor/wllama`.
 
 ## Development
+
+Contributor and AI-agent notes are in [AGENTS.md](AGENTS.md).
 
 ```bash
 npm run typecheck     # TypeScript checks
